@@ -403,7 +403,7 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        Wait(25)
+        Wait(16)
         if currentSoundId and currentSoundVehicle then
             updateSoundPosition()
         end
