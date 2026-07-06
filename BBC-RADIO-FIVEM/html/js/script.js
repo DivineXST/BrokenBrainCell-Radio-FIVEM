@@ -81,13 +81,22 @@ function setupEventListeners() {
     document.getElementById('resetBtn').addEventListener('click', resetRadio);
 
     // ESC Key to close
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            e.preventDefault();
-            e.stopPropagation();
-            sendNUIMessage('closeRadio', {});
-        }
-    });
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+
+    const active = document.activeElement;
+
+    if (
+        active &&
+        (active.id === 'streamName' || active.id === 'streamUrl')
+    ) {
+        return; // User is typing in the custom station form
+    }
+
+    e.preventDefault();
+    e.stopPropagation();
+    sendNUIMessage('closeRadio', {});
+});
 }
 
 // Load Stations List

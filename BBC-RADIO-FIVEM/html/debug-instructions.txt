@@ -1,9 +1,0 @@
-Open html/index.html in your browser to preview changes.
-
-The page currently displays a fixed red debug banner at the top with the text:
-
-DEBUG BROWSER PREVIEW MODE
-
-This lets you manually edit the UI while clearly showing which view is for browser testing.
-
-To remove it later, delete the <div> inserted above the radio container in html/index.html.
