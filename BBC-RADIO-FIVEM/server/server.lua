@@ -2,6 +2,13 @@
 Config.Debug = false
 
 
+local function DebugPrint(...)
+    if Config.Debug then
+        print(...)
+    end
+end
+
+
 -- Server-side radio resource
 print("^2" .. GetCurrentResourceName() .. " started with Xsound support^7")
 
@@ -45,7 +52,7 @@ AddEventHandler('bbcradio:playServerUrl', function(soundName, url, volume, pos)
     local function tryCall(fn)
         local ok, err = pcall(fn)
         if not ok then
-            debugprint('[BBC-Radio] Server xsound PlayUrl error: ' .. tostring(err))
+            DebugPrint('[BBC-Radio] Server xsound PlayUrl error: ' .. tostring(err))
         end
         return ok
     end
@@ -71,7 +78,7 @@ AddEventHandler('bbcradio:playServerUrl', function(soundName, url, volume, pos)
     end
 
     if not tried then
-        debugprint('[BBC-Radio] xsound PlayUrl not available on server; cannot fallback')
+        DebugPrint('[BBC-Radio] xsound PlayUrl not available on server; cannot fallback')
     end
 end)
 
@@ -84,7 +91,7 @@ AddEventHandler('bbcradio:stopServerSound', function(soundName)
     local tried = false
     local function tryCall(fn)
         local ok, err = pcall(fn)
-        if not ok then debugprint('[BBC-Radio] Server xsound Destroy error: ' .. tostring(err)) end
+        if not ok then DebugPrint('[BBC-Radio] Server xsound Destroy error: ' .. tostring(err)) end
         return ok
     end
 
@@ -110,7 +117,7 @@ AddEventHandler('bbcradio:pauseServerSound', function(soundName)
     local tried = false
     local function tryCall(fn)
         local ok, err = pcall(fn)
-        if not ok then debugprint('[BBC-Radio] Server xsound Pause error: ' .. tostring(err)) end
+        if not ok then DebugPrint('[BBC-Radio] Server xsound Pause error: ' .. tostring(err)) end
         return ok
     end
 
@@ -123,18 +130,18 @@ AddEventHandler('bbcradio:pauseServerSound', function(soundName)
     end
 
     if not tried then
-        debugprint('[BBC-Radio] xsound Pause not available on server')
+        DebugPrint('[BBC-Radio] xsound Pause not available on server')
     end
 end)
 
 RegisterNetEvent('bbcradio:updateServerSoundPosition')
 AddEventHandler('bbcradio:updateServerSoundPosition', function(soundName, x, y, z)
     if not soundName or not x or not y or not z then return end
-    debugprint('[BBC-Radio] Server updateServerSoundPosition for ' .. tostring(soundName) .. ' -> x=' .. tostring(x) .. ', y=' .. tostring(y) .. ', z=' .. tostring(z))
+    DebugPrint('[BBC-Radio] Server updateServerSoundPosition for ' .. tostring(soundName) .. ' -> x=' .. tostring(x) .. ', y=' .. tostring(y) .. ', z=' .. tostring(z))
     local tried = false
     local function tryCall(fn)
         local ok, err = pcall(fn)
-        if not ok then debugprint('[BBC-Radio] Server xsound Position error: ' .. tostring(err)) end
+        if not ok then DebugPrint('[BBC-Radio] Server xsound Position error: ' .. tostring(err)) end
         return ok
     end
 
@@ -148,13 +155,13 @@ AddEventHandler('bbcradio:updateServerSoundPosition', function(soundName, x, y, 
     end
 
     if not tried then
-        debugprint('[BBC-Radio] xsound Position not available on server')
+        DebugPrint('[BBC-Radio] xsound Position not available on server')
     end
 
     local triedDistance = false
     local function tryDistance(fn)
         local ok, err = pcall(fn)
-        if not ok then debugprint('[BBC-Radio] Server xsound Distance error: ' .. tostring(err)) end
+        if not ok then DebugPrint('[BBC-Radio] Server xsound Distance error: ' .. tostring(err)) end
         return ok
     end
 
@@ -166,7 +173,7 @@ AddEventHandler('bbcradio:updateServerSoundPosition', function(soundName, x, y, 
             triedDistance = tryDistance(function() exports.xsound.Distance(src, soundName, Config.Distance) end)
         end
         if not triedDistance then
-            debugprint('[BBC-Radio] xsound Distance not available on server')
+            DebugPrint('[BBC-Radio] xsound Distance not available on server')
         end
     end
 end)
@@ -176,11 +183,11 @@ RegisterNetEvent('bbcradio:setServerVolume')
 AddEventHandler('bbcradio:setServerVolume', function(soundName, baseVolume, maxVolume, isDynamic)
     if not soundName then return end
     local src = source
-    debugprint('[BBC-Radio] Server setServerVolume for ' .. tostring(soundName) .. ' -> base=' .. tostring(baseVolume) .. ' max=' .. tostring(maxVolume) .. ' dynamic=' .. tostring(isDynamic))
+    DebugPrint('[BBC-Radio] Server setServerVolume for ' .. tostring(soundName) .. ' -> base=' .. tostring(baseVolume) .. ' max=' .. tostring(maxVolume) .. ' dynamic=' .. tostring(isDynamic))
     local tried = false
     local function tryCall(fn)
         local ok, err = pcall(fn)
-        if not ok then debugprint('[BBC-Radio] Server xsound setVolume error: ' .. tostring(err)) end
+        if not ok then DebugPrint('[BBC-Radio] Server xsound setVolume error: ' .. tostring(err)) end
         return ok
     end
 
@@ -193,14 +200,14 @@ AddEventHandler('bbcradio:setServerVolume', function(soundName, baseVolume, maxV
     end
 
     if not tried then
-        debugprint('[BBC-Radio] xsound setVolume not available on server')
+        DebugPrint('[BBC-Radio] xsound setVolume not available on server')
     end
 
     if isDynamic then
         local triedMax = false
         local function tryMaxCall(fn)
             local ok, err = pcall(fn)
-            if not ok then debugprint('[BBC-Radio] Server xsound setVolumeMax error: ' .. tostring(err)) end
+            if not ok then DebugPrint('[BBC-Radio] Server xsound setVolumeMax error: ' .. tostring(err)) end
             return ok
         end
 
@@ -213,7 +220,7 @@ AddEventHandler('bbcradio:setServerVolume', function(soundName, baseVolume, maxV
         end
 
         if not triedMax then
-            debugprint('[BBC-Radio] xsound setVolumeMax not available on server')
+            DebugPrint('[BBC-Radio] xsound setVolumeMax not available on server')
         end
     end
 end)
