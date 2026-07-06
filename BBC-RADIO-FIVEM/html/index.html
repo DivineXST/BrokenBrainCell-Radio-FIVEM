@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBC Radio - FiveM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="radio-container" id="radioContainer">
+        <!-- Header -->
+        <div class="radio-header">
+            <h1 class="radio-title">🎙️ BBCD RADIO</h1>
+            <p class="radio-subtitle">Broken Brain Cell Designs</p>
+        </div>
+
+        <!-- Now Playing Section -->
+        <div class="now-playing">
+            <div class="album-art" id="albumArt">
+                <div class="visualizer">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+            <div class="now-playing-info">
+                <p class="now-playing-label">NOW PLAYING</p>
+                <h2 class="now-playing-title" id="nowPlayingTitle">Lost In The Static</h2>
+                <p class="now-playing-artist" id="nowPlayingArtist">DJ Neuro</p>
+                <p class="now-playing-station" id="nowPlayingStation">Broken Brain Cells Radio</p>
+            </div>
+        </div>
+
+        <!-- Stations List -->
+        <div class="stations-section">
+            <h3>STATIONS</h3>
+            <div class="stations-list" id="stationsList">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Custom URL Input (Bluetooth) -->
+        <div class="bluetooth-section">
+            <button class="bluetooth-btn" id="bluetoothBtn" title="Add custom URL">
+                <span class="bluetooth-icon">
+                    <img src="https://img.icons8.com/?size=100&id=2815&format=png&color=000000" alt="Bluetooth">
+                </span> Bluetooth PlayList
+            </button>
+            <div class="custom-url-form" id="customUrlForm" style="display: none;">
+                <input type="text" id="streamName" placeholder="Stream Name" class="form-input">
+                <input type="text" id="streamUrl" placeholder="YouTube/MP3 URL" class="form-input">
+                <button class="btn-confirm" id="confirmUrlBtn">Add</button>
+                <button class="btn-cancel" id="cancelUrlBtn">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="player-controls">
+            <div class="control-row">
+                <div class="listeners-info">
+                    <span class="listener-icon">👥</span>
+                    <span id="listenerCount">128</span>
+                </div>
+                <div class="bitrate-info">
+                    <span class="bitrate-icon">📡</span>
+                    <span id="bitrate">320kbps</span>
+                </div>
+            </div>
+
+            <!-- Playback Controls (image icons) -->
+            <div class="playback-controls">
+                <button class="control-btn" id="prevBtn" aria-label="Previous">
+                    <img src="assets/icons/leftarrow.png" class="control-icon" alt="Prev">
+                </button>
+                <button class="control-btn play-btn" id="playPauseBtn" aria-label="Play/Pause">
+                    <img src="assets/icons/play.png" class="control-icon" alt="Play">
+                </button>
+                <button class="control-btn" id="nextBtn" aria-label="Next">
+                    <img src="assets/icons/rightarrow.png" class="control-icon" alt="Next">
+                </button>
+                <button class="control-btn" id="repeatBtn" aria-label="Repeat">
+                    <img src="assets/icons/pause.png" class="control-icon" alt="Repeat">
+                </button>
+            </div>
+        </div>
+
+        <!-- Volume Control -->
+        <div class="volume-section">
+            <span class="volume-label">VOLUME</span>
+            <div class="volume-control">
+                <button class="volume-btn" id="volumeDownBtn">−</button>
+                <span class="volume-value" id="volumeValue">80%</span>
+                <button class="volume-btn" id="volumeUpBtn">+</button>
+            </div>
+        </div>
+
+        <!-- Bass Level -->
+        <div class="bass-section">
+            <span class="bass-label">BASS LEVEL</span>
+            <div class="bass-control">
+                <button class="volume-btn" id="bassDownBtn">−</button>
+                <span class="bass-value" id="bassValue">75%</span>
+                <button class="volume-btn" id="bassUpBtn">+</button>
+            </div>
+            <p class="bass-info">Feel the bass.</p>
+        </div>
+
+        <!-- Reset Button -->
+        <div class="footer">
+            <button class="reset-btn" id="resetBtn">RESET</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
