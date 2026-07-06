@@ -145,7 +145,31 @@ local function updateSoundPosition()
         return
     end
 
-    if currentSoundCreatedServer then
+    local now = GetGameTimer()
+    local speed = currentSoundVehicle and GetEntitySpeed(currentSoundVehicle) or 0.0
+    local interval = speed > 4.0 and Config.PositionUpdateFastInterval or Config.PositionUpdateInterval
+    local threshold = speed > 4.0 and Config.PositionUpdateFastDistance or Config.PositionUpdateDistance
+    local shouldSend = false
+
+    if not lastPositionUpdatePos then
+        shouldSend = true
+    else
+        local distanceMoved = GetDistanceBetweenCoords(pos.x, pos.y, pos.z, lastPositionUpdatePos.x, lastPositionUpdatePos.y, lastPositionUpdatePos.z, true)
+        shouldSend = (now - lastPositionUpdateAt) >= interval and distanceMoved >= threshold
+
+        if not shouldSend and (now - lastPositionUpdateAt) >= (interval * 2) then
+            shouldSend = true
+        end
+    end
+
+    if not shouldSend then
+        return
+    end
+
+    lastPositionUpdateAt = now
+    lastPositionUpdatePos = pos
+
+    if currentSoundCreatedServer and Config.UseServerFallback then
         TriggerServerEvent('bbcradio:updateServerSoundPosition', currentSoundId, pos.x, pos.y, pos.z)
     else
         callXsound('Position', currentSoundId, pos)
@@ -266,28 +290,47 @@ local function playStation(station)
             if ok2 and exists2 then
                 currentSoundId = soundName
                 currentSoundVehicle = vehicle
+                currentSoundCreatedServer = false
+                currentSoundIsDynamic = pos ~= nil
                 print("[BBC-Radio] soundExists true after retry for " .. tostring(soundName))
                 applyAudioVolume()
                 return
             end
-            print("[BBC-Radio] sound still missing after retry, invoking server fallback")
+
+            if Config.UseServerFallback then
+                print("[BBC-Radio] sound still missing after retry, invoking server fallback")
+                currentSoundId = soundName
+                currentSoundCreatedServer = true
+                currentSoundVehicle = vehicle
+                currentSoundIsDynamic = pos ~= nil
+                TriggerServerEvent('bbcradio:playServerUrl', soundName, station.url, baseVolume, pos and { x = pos.x, y = pos.y, z = pos.z } or nil)
+                TriggerServerEvent('bbcradio:setServerVolume', soundName, baseVolume, maxVolume, currentSoundIsDynamic)
+            else
+                print("[BBC-Radio] sound still missing after retry and server fallback is disabled; keeping playback local")
+                currentSoundId = soundName
+                currentSoundCreatedServer = false
+                currentSoundVehicle = vehicle
+                currentSoundIsDynamic = pos ~= nil
+            end
+        end)
+        return true
+    else
+        print("[BBC-Radio] PlayUrl failed: " .. tostring(res))
+        if Config.UseServerFallback then
+            -- Fallback: ask server to play via server-side xsound (uses -1 to play for all)
             currentSoundId = soundName
             currentSoundCreatedServer = true
             currentSoundVehicle = vehicle
             currentSoundIsDynamic = pos ~= nil
             TriggerServerEvent('bbcradio:playServerUrl', soundName, station.url, baseVolume, pos and { x = pos.x, y = pos.y, z = pos.z } or nil)
             TriggerServerEvent('bbcradio:setServerVolume', soundName, baseVolume, maxVolume, currentSoundIsDynamic)
-        end)
-        return true
-    else
-        print("[BBC-Radio] PlayUrl failed: " .. tostring(res))
-        -- Fallback: ask server to play via server-side xsound (uses -1 to play for all)
-        currentSoundId = soundName
-        currentSoundCreatedServer = true
-        currentSoundVehicle = vehicle
-        currentSoundIsDynamic = pos ~= nil
-        TriggerServerEvent('bbcradio:playServerUrl', soundName, station.url, baseVolume, pos and { x = pos.x, y = pos.y, z = pos.z } or nil)
-        TriggerServerEvent('bbcradio:setServerVolume', soundName, baseVolume, maxVolume, currentSoundIsDynamic)
+        else
+            print("[BBC-Radio] Local playback failed and server fallback is disabled")
+            currentSoundId = nil
+            currentSoundCreatedServer = false
+            currentSoundVehicle = nil
+            currentSoundIsDynamic = false
+        end
     end
 
     return false
