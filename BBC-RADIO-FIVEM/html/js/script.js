@@ -1,3 +1,7 @@
+
+const debugMode = false;
+
+
 // FiveM NUI Communication
 const config = {
     stations: [],
@@ -355,13 +359,17 @@ window.addEventListener('message', function(event) {
 });
 
 // Toggle radio container visibility in browser preview with D key
-window.addEventListener('keydown', function(event) {
-    if (event.key === 'd' || event.key === 'D') {
-        const container = document.getElementById('radioContainer');
-        if (!container) return;
-        container.style.display = container.style.display === 'none' ? 'flex' : 'none';
-    }
-});
+if (debugMode) {
+    window.addEventListener('keydown', function(event) {
+        if (event.key === 'd' || event.key === 'D') {
+            const container = document.getElementById('radioContainer');
+            if (!container) return;
+
+            container.style.display =
+                container.style.display === 'none' ? 'flex' : 'none';
+        }
+    });
+}
 
 // Initialize on page load
 const radioContainer = document.getElementById('radioContainer');
